@@ -1,7 +1,7 @@
 :root {
     color-scheme: light;
     --ink: #1a1d1f;
-    --muted: #687178;
+    --muted: #5d666d;
     --paper: #f7f3eb;
     --panel: #fffdf8;
     --line: rgba(70, 55, 32, 0.16);
@@ -132,7 +132,7 @@ a {
     width: min(1160px, calc(100% - 32px));
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(660px, 1fr) minmax(360px, 0.66fr);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: 24px;
     align-items: center;
 }
@@ -153,7 +153,7 @@ a {
 
 h1 {
     margin: 0;
-    font-size: clamp(3rem, 7vw, 5.2rem);
+    font-size: clamp(3rem, 6.2vw, 5.2rem);
     line-height: 0.94;
     letter-spacing: 0;
 }
@@ -190,7 +190,7 @@ h1 {
 }
 
 .device-stage {
-    min-height: 560px;
+    width: 100%;
     display: grid;
     place-items: center;
     justify-self: end;
@@ -198,8 +198,8 @@ h1 {
 
 .phone {
     position: relative;
-    width: min(480px, 90vw);
-    min-height: 560px;
+    width: min(480px, 100%);
+    aspect-ratio: 480 / 560;
     filter: drop-shadow(var(--shadow));
 }
 
@@ -238,24 +238,24 @@ h1 {
 }
 
 .phone-screen:first-child {
+    width: 49%;
+    left: 25%;
+    top: 0;
+    z-index: 3;
+}
+
+.phone-screen:nth-child(2) {
     width: 41%;
     left: 3%;
     top: 16%;
     transform: rotate(-7deg);
 }
 
-.phone-screen:nth-child(2) {
-    width: 49%;
-    left: 25%;
-    top: 0;
-    z-index: 2;
-}
-
 .phone-screen:nth-child(3) {
     width: 41%;
     right: 1%;
     top: 17%;
-    z-index: 3;
+    z-index: 2;
     transform: rotate(7deg);
 }
 
@@ -529,8 +529,7 @@ h1 {
     }
 
     .phone {
-        width: min(520px, 92vw);
-        min-height: 500px;
+        width: min(480px, 100%);
     }
 
     .feature-grid {
@@ -577,8 +576,8 @@ h1 {
         flex-direction: column;
     }
 
-    .phone {
-        min-height: 420px;
+    h1 {
+        font-size: clamp(2.1rem, 10.5vw, 3rem);
     }
 
     .phone-screen {
@@ -664,21 +663,131 @@ h1 {
 
 @media (max-width: 560px) {
     .nav {
-        align-items: center;
-        flex-direction: row;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
     }
 
     .nav-links {
-        width: auto;
-        margin-left: auto;
-        justify-content: flex-end;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 14px;
     }
 
     .nav-links > a {
-        display: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
     }
 
     .language-menu-list {
         right: 0;
+    }
+}
+
+/* Keep the existing visual language while improving keyboard and small-screen access. */
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 16px;
+    z-index: 30;
+    padding: 10px 16px;
+    transform: translateY(-150%);
+    background: var(--panel);
+    color: var(--ink);
+    border-radius: 6px;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 4px;
+}
+
+.cta-band a:focus-visible,
+.site-footer a:focus-visible {
+    outline-color: white;
+}
+
+.language-menu summary {
+    min-height: 44px;
+}
+
+.accessibility-note,
+.screenshot-note {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.showcase-copy,
+.showcase-media,
+.feature {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.showcase-phone {
+    width: min(280px, 100%);
+}
+
+.footer-links {
+    align-items: center;
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+@media (max-width: 560px) {
+    .showcase-phone {
+        width: min(250px, 100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .app-store-badge,
+    .language-menu summary::after {
+        transition: none;
+    }
+
+    .app-store-badge:hover,
+    .app-store-badge:focus-visible {
+        transform: none;
+    }
+}
+
+/* Reflow long translated words and enlarged text without horizontal scrolling. */
+h1,
+.section-header h2,
+.cta-inner h2 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+h1 {
+    line-height: 1.02;
+}
+
+.cta-inner > div {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+    .nav-links .language-menu {
+        margin-left: auto;
     }
 }
